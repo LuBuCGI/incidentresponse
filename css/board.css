@@ -1,0 +1,86 @@
+/* ==========================================================================
+   Ranking – board.html (Hochkant) und Panel in index.html
+   ========================================================================== */
+
+.board { display: flex; flex-direction: column; gap: 2rem; min-height: 0; }
+.board__head { display: flex; flex-direction: column; gap: 2rem; }
+.board__h1 { font-size: 5.2rem; line-height: 1.05; }
+.board--compact .board__head { gap: 1.2rem; }
+
+/* Live / Rotation tile */
+.board__live { min-height: 12rem; }
+.live, .rot {
+  display: flex; gap: 1.6rem; align-items: flex-start;
+  padding: 2rem 2.4rem; border-radius: var(--radius-lg);
+  background: var(--surface); border: 1px solid var(--line); border-left: .5rem solid var(--cgi-red);
+  animation: fadeIn .4s ease both;
+}
+.rot { flex-direction: column; gap: .4rem; border-left-color: var(--purple-4); }
+.rot--claim { border-left-color: var(--cgi-red); background: var(--grad-a-multi); border-color: transparent; }
+.live__dot { width: 1.4rem; height: 1.4rem; border-radius: 50%; background: var(--cgi-red); margin-top: .8rem; flex: 0 0 auto; animation: livePulse 1.4s ease-in-out infinite; }
+@keyframes livePulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(227, 25, 55, .6); } 60% { box-shadow: 0 0 0 1rem rgba(227, 25, 55, 0); } }
+.live__body { display: flex; flex-direction: column; gap: .3rem; min-width: 0; flex: 1; }
+.live__label { font-size: 1.3rem; text-transform: uppercase; letter-spacing: .16em; color: var(--purple-4); font-weight: 700; }
+.rot--claim .live__label { color: rgba(255,255,255,.8); }
+.live__nick { font-size: 3.2rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.live__step { font-size: 1.6rem; color: var(--text-muted); }
+.live__bar { height: .6rem; border-radius: 999px; background: var(--surface-strong); overflow: hidden; margin-top: .8rem; }
+.live__bar div { height: 100%; background: var(--grad-b); transition: width .5s ease; }
+.rot__value { font-size: 3.6rem; font-weight: 700; line-height: 1.1; }
+.rot__sub { font-size: 1.7rem; color: var(--text-muted); }
+.rot--claim .rot__sub { color: rgba(255,255,255,.85); }
+
+/* List */
+.board__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 1rem; min-height: 0; }
+.board__row {
+  display: grid; grid-template-columns: 5.6rem 1fr auto 11rem; align-items: center; gap: 1.6rem;
+  padding: 1.5rem 2.2rem; border-radius: var(--radius);
+  background: var(--surface); border: 1px solid var(--line);
+  animation: rowIn .5s cubic-bezier(.2, .7, .2, 1) both;
+}
+@keyframes rowIn { from { opacity: 0; transform: translateX(-2rem); } to { opacity: 1; transform: none; } }
+.board__row.is-new { border-color: var(--cgi-red); background: rgba(227, 25, 55, .18); animation: newRow 1.2s ease-out both; }
+@keyframes newRow { 0% { transform: scale(1.04); box-shadow: 0 0 0 .5rem rgba(227,25,55,.4); } 100% { transform: none; box-shadow: none; } }
+.board__rank { font-size: 2.6rem; font-weight: 700; color: var(--text-muted); text-align: center; }
+.board__row.rank-1 .board__rank, .board__row.rank-2 .board__rank, .board__row.rank-3 .board__rank {
+  color: #fff; background: var(--grad-a); border-radius: .6rem; padding: .4rem 0;
+}
+.board__row.rank-1 { border-color: rgba(227, 25, 55, .6); background: linear-gradient(90deg, rgba(227,25,55,.25), rgba(82,54,171,.18)); }
+.board__nick { font-size: 3rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board__score { font-size: 3rem; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+.board__badge { font-size: 1.3rem; font-weight: 700; padding: .4rem 1rem; border-radius: 999px; background: var(--surface-strong); white-space: nowrap; }
+.badge--success { background: rgba(18,131,84,.35); color: #7FE0B4; }
+.badge--purple { background: rgba(158,131,245,.25); color: var(--purple-5); }
+.badge--warning { background: rgba(241,164,37,.25); color: #FFD27A; }
+.badge--error { background: rgba(176,0,32,.35); color: var(--red-6); }
+.board__list:empty { display: none; }
+.board__empty { padding: 3rem; align-self: stretch; border-radius: var(--radius-lg); border: 1px dashed var(--line); text-align: center; }
+.board__empty p { margin: .6rem 0 0; font-size: 1.8rem; color: var(--text-muted); }
+
+/* Compact (Panel im Spiel) */
+.board--compact .board__row { grid-template-columns: 3.6rem 1fr 7.5rem; padding: 1rem 1.4rem; gap: 1rem; }
+.board--compact .board__badge { display: none; }
+.board--compact .board__rank { font-size: 1.8rem; }
+.board--compact .board__nick, .board--compact .board__score { font-size: 2rem; }
+.board--compact .live, .board--compact .rot { padding: 1.4rem 1.6rem; }
+.board--compact .live__nick { font-size: 2.2rem; }
+.board--compact .rot__value { font-size: 2.4rem; }
+.board--compact .board__live { min-height: 9rem; }
+
+/* Full page (board.html, portrait) */
+.boardpage { height: 100vh; display: flex; flex-direction: column; padding: 3.6rem 4.4rem 3rem; gap: 2.4rem; overflow: hidden; }
+.boardpage .board { min-height: 0; overflow: hidden; }
+.boardpage .board { flex: 1; }
+.boardpage .board__list { flex: 1; justify-content: flex-start; }
+.boardpage .board__empty { flex: 1; display: grid; place-content: center; }
+.boardpage .board__row { padding: 1.6rem 2.6rem; grid-template-columns: 6.4rem 1fr auto 13rem; }
+.boardpage .board__nick { font-size: 4.6rem; }
+.boardpage .board__score { font-size: 4.2rem; }
+.boardpage .board__rank { font-size: 3.2rem; }
+.boardpage .board__badge { font-size: 1.6rem; padding: .6rem 1.4rem; }
+.boardpage .live__nick { font-size: 4.2rem; }
+.boardpage .rot__value { font-size: 4.4rem; }
+.boardfoot { display: flex; align-items: flex-end; justify-content: space-between; gap: 2rem; }
+.boardfoot .cgi-logo { height: 4rem; }
+.boardfoot__claim { font-size: 1.8rem; color: var(--text-muted); max-width: 70rem; }
+.boardfoot .cornerstone { width: 9rem; }

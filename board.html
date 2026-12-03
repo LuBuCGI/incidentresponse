@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ranking · Incident Response Simulator · CGI</title>
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/board.css">
+</head>
+<body class="kiosk">
+<div class="bg-brand"></div>
+<div class="bg-pattern"></div>
+<div class="boardpage">
+  <div id="board"></div>
+  <footer class="boardfoot">
+    <div class="stack" style="gap:1.2rem">
+      <a class="cgi-logo" id="logo" aria-label="CGI"></a>
+      <span class="boardfoot__claim">Handlungsfähig. Auch wenn der Angriff erfolgreich war.</span>
+    </div>
+    <div class="cornerstone" aria-hidden="true"></div>
+  </footer>
+</div>
+<script src="js/logo.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/store.js"></script>
+<script src="js/board.js"></script>
+<script>
+  mountLogos();
+  Board.mount(document.getElementById('board'), { limit: 10 });
+  // Doppelklick auf Logo → Admin
+  document.getElementById('logo').addEventListener('dblclick', () => location.href = 'admin.html');
+</script>
+</body>
+</html>

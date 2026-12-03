@@ -1,0 +1,231 @@
+/* ==========================================================================
+   CGI Brand Tokens – Incident Response Simulator (it-sa 2026)
+   Quelle: CGI Brand Source (Colors, Cornerstone device, Typography via PPT-Master)
+   Dark Theme: laut Brand Source für Events und immersive digitale Erlebnisse.
+   ========================================================================== */
+
+:root {
+  /* Core */
+  --cgi-red: #E31937;
+  --cgi-purple: #5236AB;
+  --white: #FFFFFF;
+  --black: #000000;
+
+  /* Purple shades */
+  --purple-1: #200A58;
+  --purple-2: #5236AB;
+  --purple-3: #6E3FED;
+  --purple-4: #9E83F5;
+  --purple-5: #BFB5F9;
+  --purple-6: #CBC3E6;
+  --purple-7: #E6E3F3;
+
+  /* Red shades */
+  --red-1: #650A21;
+  --red-2: #991F3D;
+  --red-3: #E31937;
+  --red-4: #FF6A00;
+  --red-5: #FF7362;
+  --red-6: #FF978A;
+  --red-7: #FFCDD2;
+
+  /* Magenta */
+  --magenta-1: #7E1B4C;
+  --magenta-2: #A82465;
+  --magenta-3: #CB7CA3;
+
+  /* Grays */
+  --gray-2: #333333;
+  --gray-3: #555555;
+  --gray-4: #777777;
+  --gray-5: #999999;
+  --gray-6: #CCCCCC;
+  --gray-7: #EEEEEE;
+
+  /* Data shades (Feedback) */
+  --success: #128354;
+  --warning: #F1A425;
+  --error: #B00020;
+
+  /* Gradients (Näherung der offiziellen Gradienten A/B aus dem Brand Source) */
+  --grad-a: linear-gradient(90deg, var(--cgi-red) 0%, var(--cgi-purple) 100%);
+  --grad-a-vertical: linear-gradient(180deg, var(--cgi-purple) 0%, var(--cgi-red) 100%);
+  --grad-a-multi:
+    radial-gradient(120% 90% at 100% 100%, rgba(227, 25, 55, .95) 0%, rgba(168, 36, 101, .7) 35%, transparent 70%),
+    radial-gradient(90% 80% at 0% 0%, #200A58 0%, #3A1F8A 45%, transparent 80%),
+    linear-gradient(135deg, #200A58 0%, #5236AB 50%, #A82465 78%, #E31937 100%);
+  --grad-b: linear-gradient(90deg, var(--red-4) 0%, var(--cgi-red) 55%, var(--magenta-2) 100%);
+  --grad-c: linear-gradient(135deg, var(--purple-1) 0%, var(--purple-3) 100%);
+
+  /* Dark theme surfaces */
+  --bg: #0B0716;
+  --bg-elev: #150E2B;
+  --surface: rgba(255, 255, 255, .06);
+  --surface-strong: rgba(255, 255, 255, .10);
+  --line: rgba(255, 255, 255, .14);
+  --text: #FFFFFF;
+  --text-muted: rgba(255, 255, 255, .68);
+  --text-faint: rgba(255, 255, 255, .45);
+
+  /* Type */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --radius: 0.75rem;
+  --radius-lg: 1.25rem;
+  --shadow: 0 1.2rem 3rem rgba(0, 0, 0, .45);
+
+  /* Fluid scale: 1rem ~ 1% of viewport min-side → skaliert 32"–55" gleich */
+  font-size: clamp(12px, 1.05vmin, 22px);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.kiosk {
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+  cursor: default;
+}
+
+/* Hintergrund: schwarz mit lila Tiefe, Rot-Akzent unten rechts (Brand: Rot immer präsent) */
+.bg-brand {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    radial-gradient(75% 65% at 100% 105%, rgba(227, 25, 55, .55) 0%, rgba(168, 36, 101, .25) 40%, transparent 70%),
+    radial-gradient(65% 75% at -5% -10%, rgba(82, 54, 171, .75) 0%, rgba(32, 10, 88, .4) 45%, transparent 75%),
+    linear-gradient(160deg, #160D33 0%, #0D0819 55%, #0B0716 100%);
+}
+
+/* Cornerstone pattern (kleine Device-A-Formen, dezent) */
+.bg-pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: .28;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'><path d='M16 16h32v32H32V32H16z' fill='%239E83F5'/><path d='M64 56h16v16h-8v-8h-8z' fill='%23E31937' opacity='.8'/></svg>");
+  background-size: 9rem 9rem;
+  mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+  -webkit-mask-image: linear-gradient(180deg, rgba(0,0,0,.9), rgba(0,0,0,.25));
+  pointer-events: none;
+}
+
+/* Logo */
+.cgi-logo { display: inline-block; height: 3.2rem; width: auto; color: var(--white); }
+.cgi-logo svg { height: 100%; width: auto; display: block; }
+.cgi-logo--red { color: var(--cgi-red); }
+
+/* Cornerstone Device A (L-Form aus dem „G“), immer mit Gradient gefüllt, nie hinter Text */
+.cornerstone {
+  display: block;
+  width: 10rem;
+  aspect-ratio: 1;
+  background: var(--grad-a-multi);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 100%, 50% 50%, 0 50%);
+}
+
+/* Typography */
+h1, h2, h3 { margin: 0; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+.display { font-size: 5.6rem; }
+.h1 { font-size: 4.2rem; }
+.h2 { font-size: 3rem; }
+.h3 { font-size: 2.2rem; }
+.lead { font-size: 2rem; line-height: 1.4; color: var(--text-muted); }
+.eyebrow {
+  font-size: 1.3rem;
+  text-transform: uppercase;
+  letter-spacing: .18em;
+  color: var(--purple-4);
+  font-weight: 700;
+}
+.grad-text {
+  background: var(--grad-b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.muted { color: var(--text-muted); }
+.faint { color: var(--text-faint); }
+
+/* Buttons – große Touch-Ziele */
+.btn {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--cgi-red);
+  border-radius: var(--radius);
+  padding: 1.6rem 3.6rem;
+  font-size: 2.2rem;
+  min-height: 6rem;
+  cursor: pointer;
+  transition: transform .12s ease, filter .12s ease, background .2s ease;
+  touch-action: manipulation;
+  text-decoration: none;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.btn:active { transform: scale(.97); filter: brightness(1.1); }
+.btn--xl { font-size: 3rem; padding: 2.2rem 5rem; min-height: 8rem; border-radius: var(--radius-lg); }
+.btn--ghost {
+  background: transparent;
+  border: .2rem solid var(--line);
+  color: var(--text);
+}
+.btn--ghost:active { background: var(--surface); }
+.btn--subtle { background: var(--surface-strong); }
+.btn[disabled] { opacity: .35; pointer-events: none; }
+
+/* Cards / surfaces */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(1rem);
+}
+
+/* Pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .5rem 1.2rem;
+  border-radius: 999px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  background: var(--surface-strong);
+  color: var(--text);
+}
+.pill--red { background: var(--cgi-red); }
+.pill--success { background: var(--success); }
+.pill--warning { background: var(--warning); color: #1a1200; }
+.pill--error { background: var(--error); }
+
+/* Red accent line (Brand: Rot als Anker) */
+.accent-line { height: .4rem; width: 8rem; background: var(--grad-b); border-radius: 999px; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.row { display: flex; align-items: center; gap: 1.5rem; }
+.stack { display: flex; flex-direction: column; gap: 1.5rem; }
+.grow { flex: 1 1 auto; }
+.center { text-align: center; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; transition-duration: .001ms !important; }
+}

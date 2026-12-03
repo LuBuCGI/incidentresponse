@@ -1,0 +1,270 @@
+/* Broadcasting / Media – lokale Szenariobilder und anpassbares Messelayout.
+   Bewusst getrennt von den CGI-Markenfarben und von der Spielmechanik. */
+.scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 0;
+  min-width: 0;
+  border: 1px solid rgba(191, 181, 249, .24);
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, #26134c, #100c20 70%, #3b142c);
+}
+.scene[hidden] { display: none; }
+.scene__art { position: absolute; inset: 0; width: 100%; height: 100%; overflow: hidden; }
+.scene__shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(6, 3, 14, .72), transparent 40%, rgba(6, 3, 14, .12) 58%, rgba(6, 3, 14, .92));
+  pointer-events: none;
+}
+.scene__top, .scene__bottom { position: absolute; z-index: 1; left: 1.8rem; right: 1.8rem; display: flex; gap: .8rem; }
+.scene__top { top: 1.6rem; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.scene__sector { font-size: 1.2rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; line-height: 1.4; }
+.scene__state {
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1.4;
+  padding: .35rem .7rem;
+  border: 1px solid rgba(255,255,255,.32);
+  border-radius: .4rem;
+  background: rgba(15,9,29,.85);
+}
+.scene__bottom { bottom: 1.7rem; flex-direction: column; gap: .25rem; }
+.scene__title { font-size: 1.8rem; font-weight: 700; line-height: 1.2; }
+.scene__note { font-size: 1rem; color: rgba(255,255,255,.75); }
+.scene[data-state="controlled"] { border-color: rgba(91,216,158,.5); }
+.scene[data-state="controlled"] .scene__state { background: #103c32; border-color: #3a9975; }
+.scene[data-state="escalated"] { border-color: #e85a6e; }
+.scene[data-state="escalated"] .scene__state { background: #650a21; border-color: #e85a6e; }
+.scenes-unavailable .scene__art { display: none; }
+.scenes-unavailable .scene__note::after { content: ' · Bild nicht verfügbar'; }
+
+/* Start: drei echte Einblicke statt einer rein dekorativen Seitenfläche. */
+.screen--attract { gap: 4rem; }
+.attract { flex-basis: 55%; }
+.attract .display { font-size: clamp(3.2rem, 3.8vw, 6.4rem); }
+.attract__side { flex: 0 1 44rem; justify-content: center; gap: 1.6rem; align-self: stretch; }
+.attract__gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; width: 100%; }
+.scene--teaser { min-height: 12rem; aspect-ratio: 1.65; }
+.scene--teaser:first-child { grid-column: 1 / -1; aspect-ratio: 2.45; }
+.scene--teaser .scene__state, .scene--teaser .scene__note { display: none; }
+.scene--teaser .scene__top { top: 1.2rem; left: 1.2rem; right: 1.2rem; }
+.scene--teaser .scene__bottom { bottom: 1.2rem; left: 1.2rem; right: 1.2rem; }
+.scene--teaser .scene__title { font-size: 1.4rem; }
+.attract__top { padding: 1.6rem 1.8rem; }
+.attract__top .lead { font-size: 1.6rem; line-height: 1.4; }
+
+/* Briefing: eine gemeinsame Bild-/Textkomposition, CTA bleibt beim Text. */
+.briefing-layout { display: grid; grid-template-columns: 38fr 62fr; gap: 2rem; width: 100%; max-width: 144rem; align-items: stretch; }
+.briefing { gap: 1.6rem; padding: 2.6rem 3rem; min-width: 0; }
+.briefing .h1 { font-size: 3.4rem; }
+.briefing .lead { font-size: 1.9rem; line-height: 1.45; }
+.briefing__role { font-size: 1.85rem; }
+.scene--briefing { min-height: 36rem; }
+.scene--briefing .scene__title { font-size: 2.5rem; }
+.briefing .rules__item { padding: 1rem 1.2rem; }
+.briefing .rules__item strong { font-size: 2.4rem; }
+.briefing .form__actions { margin-top: auto; padding-top: 1rem; }
+
+/* Entscheidung: Bild und Lage links, unverdeckte Antwortkarten rechts. */
+.question { gap: 1.1rem; }
+.timer { width: 8rem; height: 8rem; }
+.timer__sec { font-size: 2.7rem; }
+.timer__bonus { font-size: 1.2rem; }
+.question__body { grid-template-columns: 44fr 56fr; gap: 2rem; }
+.situation { padding: 0; gap: 0; overflow: hidden; border-left-width: 1px; min-height: 0; }
+.scene--question { flex: 1 1 40%; min-height: 11rem; max-height: 32vh; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); }
+.scene--question .scene__note { display: none; }
+.situation__copy { display: flex; flex-direction: column; gap: 1.2rem; padding: 1.8rem 2rem 2rem; flex: 1 0 auto; }
+.situation__text { font-size: 1.85rem; line-height: 1.4; color: rgba(255,255,255,.84); }
+.situation__question { font-size: 2.7rem; line-height: 1.16; margin: auto 0 0; }
+.option { padding: 1.7rem 1.8rem; gap: 1.2rem; }
+.option__key { width: 3.5rem; height: 3.5rem; flex-basis: 3.5rem; font-size: 1.6rem; }
+.option__text { font-size: 1.85rem; line-height: 1.38; }
+
+/* Feedback: die Folge ist unmittelbar sichtbar, auch bei Zeitablauf. */
+.feedback {
+  width: min(132rem, 100%);
+  display: grid;
+  grid-template-columns: 38fr 62fr;
+  padding: 0;
+  gap: 0;
+  overflow: hidden;
+  max-height: calc(100dvh - 4rem);
+}
+.scene--feedback { border: 0; border-radius: 0; min-height: 32rem; }
+.scene--feedback .scene__top { flex-direction: column; }
+.feedback__copy { display: flex; flex-direction: column; gap: 1.5rem; padding: 2.6rem 3rem; min-width: 0; overflow-y: auto; }
+.feedback__why { font-size: 2rem; line-height: 1.4; }
+.feedback__points { font-size: 3.6rem; }
+.feedback .pill { font-size: 1.4rem; }
+.feedback__consequence { padding: 1.3rem 1.5rem; border-left: .3rem solid var(--purple-4); background: rgba(158,131,245,.1); border-radius: 0 .6rem .6rem 0; }
+.feedback__consequence .eyebrow { font-size: 1.1rem; letter-spacing: .06em; }
+.feedback__consequence p { font-size: 1.7rem; line-height: 1.4; margin: .5rem 0 0; }
+.feedback__best p { font-size: 1.6rem; }
+.feedback__hint { max-width: 20rem; font-size: 1.3rem; }
+.feedback__actions { margin-top: auto; gap: 1.2rem; }
+.feedback__actions .btn { flex-shrink: 0; }
+
+/* Ergebnis: das Abschlussbild bezieht sich auf den letzten Schritt, nicht auf den Punktestand. */
+.scene--result { flex: 1 1 16rem; min-height: 13rem; max-height: 28vh; }
+.result__side { gap: 1.3rem; }
+.result__takeaway, .result__cta { padding: 1.8rem 2rem; }
+.result__takeaway p { font-size: 1.85rem; }
+.result__cta .h3 { font-size: 2rem; }
+.result__cta p { font-size: 1.5rem; }
+.result__main { padding: 2.5rem 3rem; gap: 1.5rem; }
+.result__score > span:first-child { font-size: 8rem; }
+.result__stats { gap: .8rem; }
+.result__stats div { padding: 1rem; }
+.result__stats strong { font-size: 2.5rem; }
+.result__stats span { font-size: 1.2rem; }
+.path__item { padding: .8rem .65rem; }
+.path__grade { font-size: .95rem; }
+
+/* Seitliches Ranking: der Spielfläche bleiben auch bei 1366 px lesbare Inhalte. */
+body.mode-integrated .app { grid-template-columns: minmax(0, 1fr) clamp(20rem, 22vw, 30rem); }
+body.mode-integrated .panel { padding: 1.5rem; }
+body.mode-integrated .screen { padding-left: 2rem; padding-right: 2rem; }
+body.mode-integrated .attract__side { flex-basis: 32rem; }
+body.mode-integrated .briefing-layout { grid-template-columns: 32fr 68fr; }
+body.mode-integrated .question__body { grid-template-columns: 43fr 57fr; gap: 1.2rem; }
+body.mode-integrated .situation__copy { padding: 1.4rem; }
+body.mode-integrated .situation__question { font-size: 2.3rem; }
+body.mode-integrated .option { flex-direction: column; align-items: flex-start; justify-content: center; padding: 1.3rem; gap: .9rem; }
+body.mode-integrated .option__text { font-size: 1.6rem; }
+body.mode-integrated .result { gap: 1.5rem; }
+body.mode-integrated .result__main { padding: 2rem; }
+body.mode-integrated .result__stats { grid-template-columns: 1fr 1fr; }
+body.mode-integrated .result__stats strong { font-size: 2rem; }
+body.mode-integrated .path__list { gap: .4rem; }
+body.mode-integrated .path__time { font-size: 1rem; }
+
+/* Bei wenig Höhe lieber ehrlich scrollen als Texte oder Weiter-Button abschneiden. */
+@media (max-height: 800px), (max-width: 1250px) {
+  .stage { overflow-y: auto; }
+  .screen { min-height: 100%; height: auto; overflow-y: auto; padding: 1rem 2rem 2rem; }
+  .screen--question { padding-top: 0; }
+  .question__body { flex: 1 0 auto; }
+  .scene--question { min-height: 12rem; max-height: 22vh; }
+  .situation__text { font-size: 1.6rem; }
+  .situation__question { font-size: 2.3rem; }
+  .option__text { font-size: 1.65rem; }
+  .topbar { padding: 1.4rem 2rem 1rem; gap: 1.5rem; }
+  .topbar__claim { font-size: 1.2rem; }
+  .topbar__title { padding-left: 1.5rem; }
+  .scene--briefing { min-height: 28rem; }
+  .briefing { padding: 2rem; }
+  .briefing .h1 { font-size: 2.8rem; }
+  .briefing .lead { font-size: 1.65rem; }
+  .rules { gap: .7rem; }
+  .rules__item span { font-size: 1.15rem; }
+  .briefing-layout { gap: 1.2rem; }
+  .screen--briefing { align-items: flex-start; }
+  .feedback__copy { padding: 2rem; gap: 1.2rem; }
+  .feedback__why { font-size: 1.8rem; }
+  .result__main { padding: 2rem; }
+  .result__score > span:first-child { font-size: 6rem; }
+  .badge { padding: 1.4rem; }
+  .badge__label { font-size: 2.5rem; }
+  .badge__text { font-size: 1.5rem; }
+  .path__time { font-size: .95rem; }
+  .scene--result { max-height: 21vh; }
+}
+@media (max-width: 1000px) {
+  /* Ranking bleibt auf board.html verfügbar, ohne die schmale Spielfläche einzuengen. */
+  body.mode-integrated .app { grid-template-columns: 1fr; grid-template-areas: "top" "stage"; }
+  body.mode-integrated .panel { display: none; }
+  .topbar__claim { display: none; }
+  .topbar__right .pill { white-space: normal; font-size: 1.1rem; }
+  .attract .display { font-size: 3.4rem; }
+  .screen--attract { gap: 2rem; }
+  .attract__side { flex-basis: 32rem; }
+  .attract__gallery { grid-template-columns: 1fr; }
+  .scene--teaser { min-height: 10rem; max-height: 16vh; aspect-ratio: 2.5; }
+  .scene--teaser:first-child { grid-column: auto; }
+  .feedback { grid-template-columns: 33fr 67fr; }
+  .overlay { padding: 2rem; }
+}
+@media (max-width: 700px) {
+  .topbar { padding: 1.3rem; gap: 1rem; }
+  .topbar .cgi-logo { height: 2.4rem; }
+  .topbar__title { padding-left: 1rem; }
+  .topbar__title .eyebrow { font-size: 1rem; }
+  .topbar__right { max-width: 45%; }
+  .screen { padding: 1rem 1.3rem 2rem; }
+  .screen.active { animation: none; }
+  .screen--attract { flex-direction: column; align-items: stretch; justify-content: flex-start; }
+  .attract { gap: 1.7rem; }
+  .attract .display { font-size: 3rem; }
+  .attract .lead { font-size: 1.6rem; }
+  .attract__side, body.mode-integrated .attract__side { flex: 0 0 auto; align-self: auto; }
+  .attract__gallery { grid-template-columns: 1fr 1fr 1fr; gap: .5rem; }
+  .scene--teaser, .scene--teaser:first-child { aspect-ratio: 1; min-height: 9rem; max-height: none; }
+  .scene--teaser .scene__top { top: .7rem; left: .7rem; right: .7rem; }
+  .scene--teaser .scene__sector { font-size: 1rem; }
+  .scene--teaser .scene__bottom { display: none; }
+  .attract__cta { flex-wrap: wrap; }
+  .briefing-layout, body.mode-integrated .briefing-layout { display: flex; flex-direction: column; }
+  .scene--briefing { min-height: 15rem; height: 22vh; }
+  .scene--briefing .scene__title { font-size: 1.8rem; }
+  .briefing { padding: 1.7rem; gap: 1.3rem; }
+  .briefing .h1 { font-size: 2.4rem; }
+  .briefing__role { font-size: 1.6rem; }
+  .briefing .row { flex-wrap: wrap; }
+  .rules { grid-template-columns: 1fr 1fr; }
+  .briefing .rules__item { padding: .8rem; }
+  .briefing .rules__item strong { font-size: 2rem; }
+  .btn--xl { padding: 1.3rem 1.8rem; font-size: 1.8rem; }
+  .question__meta { gap: 1rem; }
+  .progress { gap: .5rem; }
+  .progress__dot { width: 2.1rem; }
+  .timer { width: 6.5rem; height: 6.5rem; }
+  .question__body, body.mode-integrated .question__body { display: flex; flex-direction: column; gap: 1rem; }
+  .situation { flex-shrink: 0; }
+  .scene--question { flex: none; height: 16rem; min-height: 0; max-height: 25vh; }
+  .situation__copy { padding: 1.3rem; gap: 1rem; }
+  .situation__text { font-size: 1.4rem; }
+  .situation__question, body.mode-integrated .situation__question { font-size: 2rem; }
+  .options { grid-template-columns: 1fr; grid-auto-rows: auto; gap: .8rem; }
+  .option, body.mode-integrated .option { min-height: 6rem; padding: 1.2rem; flex-direction: row; align-items: center; justify-content: flex-start; }
+  .option__text, body.mode-integrated .option__text { font-size: 1.4rem; }
+  .option__key { width: 3rem; height: 3rem; flex-basis: 3rem; }
+  .feedback { display: flex; flex-direction: column; overflow-y: auto; max-height: calc(100dvh - 2rem); }
+  .scene--feedback { flex: 0 0 13rem; min-height: 13rem; }
+  .scene--feedback .scene__top { flex-direction: row; }
+  .feedback__copy { padding: 1.5rem; overflow: visible; }
+  .feedback__why { font-size: 1.6rem; }
+  .feedback__best p, .feedback__consequence p { font-size: 1.4rem; }
+  .feedback__points { font-size: 2.5rem; }
+  .feedback .pill { font-size: 1.15rem; padding: .6rem .8rem; }
+  .feedback__hint { max-width: 13rem; font-size: 1.15rem; }
+  .overlay { padding: 1rem; }
+  .result { display: flex; flex-direction: column; gap: 1rem; }
+  .result__main { padding: 1.6rem; }
+  .result__stats { grid-template-columns: 1fr 1fr; }
+  .path__list { gap: .3rem; }
+  .path__item { padding: .5rem .3rem; }
+  .path__pts { font-size: 1.5rem; }
+  .path__grade { font-size: .75rem; white-space: normal; overflow-wrap: anywhere; }
+  .path__time { font-size: .85rem; overflow-wrap: anywhere; }
+  .scene--result { flex: 0 0 15rem; min-height: 15rem; max-height: none; }
+  .register { grid-template-columns: 1fr; }
+  .register__lead { gap: .8rem; }
+  .lead-fields { grid-template-columns: 1fr; gap: .6rem; }
+  .register .osk-field { min-height: 4rem; font-size: 1.5rem; }
+  .register__nick .osk-field--big { min-height: 5rem; font-size: 2rem; }
+  .screen--form { gap: 1rem; }
+  .osk { gap: .4rem; padding: .7rem; margin-top: 1rem; }
+  .osk__row { gap: .3rem; }
+  .osk__key { min-width: 0; flex: 1 1 0; height: 3.8rem; font-size: 1.5rem; }
+  .osk__key--wide { flex: 1.8 1 0; font-size: 1rem; }
+  .osk__key--space { flex: 4 1 0; }
+  .form__actions { gap: 1rem; flex-wrap: wrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+/* Neue Szenarien ohne Bildzuordnung erhalten weiterhin die volle Textbreite. */
+.briefing-layout:has(> .scene[hidden]), .feedback:has(> .scene[hidden]) { grid-template-columns: 1fr; }

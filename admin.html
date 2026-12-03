@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin · Incident Response Simulator</title>
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="bg-brand"></div>
+<div class="admin">
+  <header class="admin__head">
+    <a class="cgi-logo" href="index.html" aria-label="CGI"></a>
+    <div>
+      <span class="eyebrow">Incident Response Simulator</span>
+      <h1 class="h2">Standteam-Admin</h1>
+    </div>
+    <div class="row admin__links">
+      <a class="btn btn--ghost btn--sm" href="index.html">Zum Spiel</a>
+      <a class="btn btn--ghost btn--sm" href="board.html" target="_blank" rel="noopener">Ranking öffnen</a>
+    </div>
+  </header>
+
+  <section class="card admin__pin" id="pinGate">
+    <h2 class="h3">PIN eingeben</h2>
+    <p class="muted">Standard-PIN: 2026 (in den Einstellungen änderbar)</p>
+    <form id="pinForm" class="row">
+      <input type="password" inputmode="numeric" id="pinInput" autocomplete="off" placeholder="PIN" autofocus>
+      <button class="btn" type="submit">Öffnen</button>
+    </form>
+    <p class="err hidden" id="pinErr">Falsche PIN.</p>
+  </section>
+
+  <div class="admin__grid hidden" id="adminMain">
+    <section class="card">
+      <h2 class="h3">Heute</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="row wrap">
+        <button class="btn btn--sm" data-act="export-scores">Ergebnisse als CSV</button>
+        <button class="btn btn--sm" data-act="export-leads">Leads als CSV</button>
+        <button class="btn btn--sm btn--ghost" data-act="export-json">Backup (JSON)</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 class="h3">Einstellungen</h2>
+      <div class="settings" id="settings">
+        <label>Ranking-Anzeige
+          <select data-key="boardMode">
+            <option value="separate">Separater Hochkant-Monitor</option>
+            <option value="integrated">Panel im Spiel (rechts)</option>
+          </select>
+        </label>
+        <label>Ranking-Umfang
+          <select data-key="rankingScope">
+            <option value="day">Tagesranking</option>
+            <option value="all">Gesamt (alle Tage)</option>
+          </select>
+        </label>
+        <label>Zeit pro Entscheidung (Sekunden)
+          <input type="number" min="10" max="60" step="5" data-key="timerSec">
+        </label>
+        <label>Rückkehr zum Start nach Inaktivität (Sekunden)
+          <input type="number" min="20" max="300" step="10" data-key="idleSec">
+        </label>
+        <label class="check"><input type="checkbox" data-key="leadForm"> Gewinnspiel-/Lead-Formular anzeigen</label>
+        <fieldset id="scenarioList"><legend>Aktive Szenarien</legend></fieldset>
+        <label>Admin-PIN
+          <input type="text" data-key="pin" maxlength="8">
+        </label>
+      </div>
+      <p class="muted small">Änderungen gelten sofort für alle offenen Fenster.</p>
+    </section>
+
+    <section class="card admin__wide">
+      <div class="row between">
+        <h2 class="h3">Ergebnisse <span class="muted" id="scoreCount"></span></h2>
+        <div class="row">
+          <label class="check small"><input type="checkbox" id="showAllDays"> alle Tage</label>
+          <button class="btn btn--sm btn--ghost" data-act="reset-day">Tagesranking zurücksetzen</button>
+          <button class="btn btn--sm btn--danger" data-act="reset-all">Alles löschen</button>
+        </div>
+      </div>
+      <div class="tablewrap"><table id="scoreTable"></table></div>
+    </section>
+
+    <section class="card admin__wide">
+      <div class="row between">
+        <h2 class="h3">Leads <span class="muted" id="leadCount"></span></h2>
+        <button class="btn btn--sm btn--danger" data-act="clear-leads">Alle Leads löschen</button>
+      </div>
+      <p class="muted small">Leads werden getrennt vom Ranking gespeichert und nie auf dem Board angezeigt. Nach der Messe exportieren und hier löschen.</p>
+      <div class="tablewrap"><table id="leadTable"></table></div>
+    </section>
+  </div>
+</div>
+<script src="js/logo.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

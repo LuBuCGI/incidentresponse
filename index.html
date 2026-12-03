@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Incident Response Simulator · CGI</title>
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/board.css">
+<link rel="stylesheet" href="css/game.css">
+<link rel="stylesheet" href="css/scenes.css">
+</head>
+<body class="kiosk">
+<div class="bg-brand"></div>
+<div class="bg-pattern"></div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <a class="cgi-logo" id="logo" aria-label="CGI"></a>
+    <div class="topbar__title">
+      <span class="eyebrow">Incident Response Simulator</span>
+      <span class="topbar__claim">Handlungsfähig. Auch wenn der Angriff erfolgreich war.</span>
+    </div>
+    <div class="topbar__right" id="topbarRight"></div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <!-- Attract -->
+    <section class="screen screen--attract" data-screen="attract">
+      <div class="attract">
+        <span class="eyebrow">Broadcasting / Media · Incident Response</span>
+        <h1 class="display">Wissen Sie, wie Sie im <span class="grad-text">Ernstfall</span> reagieren?</h1>
+        <p class="lead">Übernehmen Sie die IT-Leitung während eines Cyberangriffs. Sieben Entscheidungen, jede unter Zeitdruck. Richtig und schnell bringt Punkte, die Besten des Tages gewinnen.</p>
+        <div class="row attract__cta">
+          <button class="btn btn--xl" data-action="start">Simulation starten</button>
+          <span class="attract__hint muted">ca. 3 Minuten</span>
+        </div>
+      </div>
+      <aside class="attract__side" id="attractSide">
+        <div class="attract__gallery" aria-label="Drei Szenarien aus der Medienbranche">
+          <figure class="scene scene--teaser" id="attractSceneTv"></figure>
+          <figure class="scene scene--teaser" id="attractSceneNews"></figure>
+          <figure class="scene scene--teaser" id="attractSceneRadio"></figure>
+        </div>
+        <div class="attract__top card" id="attractTop"></div>
+      </aside>
+    </section>
+
+    <!-- Registrierung: Nickname + optional Gewinnspiel -->
+    <section class="screen screen--form" data-screen="register">
+      <div class="form form--register">
+        <div class="register">
+          <div class="register__nick">
+            <span class="eyebrow">Ihr Name im Ranking</span>
+            <div class="osk-field osk-field--big" data-field="nick" data-type="text" data-max="16" data-placeholder="Nickname eingeben"></div>
+            <p class="register__hint">Nur dieser Nickname erscheint auf dem Scoreboard.</p>
+          </div>
+          <div class="register__lead card" id="leadBox">
+            <div class="register__leadhead">
+              <span class="eyebrow">Gewinnspiel <span class="faint">· optional</span></span>
+              <span class="register__leadsub">Die Tagesbesten gewinnen. Damit wir Sie benachrichtigen können:</span>
+            </div>
+            <div class="lead-fields">
+              <div class="osk-field" data-field="name" data-type="text" data-max="60" data-placeholder="Name"></div>
+              <div class="osk-field" data-field="company" data-type="text" data-max="60" data-placeholder="Unternehmen"></div>
+              <div class="osk-field" data-field="email" data-type="email" data-max="80" data-placeholder="E-Mail"></div>
+            </div>
+            <label class="consent" id="consent">
+              <span class="consent__box" aria-hidden="true"></span>
+              <span class="consent__text"><strong>Ich nehme am Gewinnspiel teil</strong> und bin einverstanden, dass CGI meine Angaben zur Durchführung des Gewinnspiels und zur Kontaktaufnahme zu Cybersecurity-Themen verwendet. Die Daten werden nach Abschluss der it-sa 2026 gelöscht, sofern ich nicht einer weiteren Nutzung zustimme. Widerruf jederzeit an de.datenschutz@cgi.com.</span>
+            </label>
+          </div>
+        </div>
+        <div class="row form__actions">
+          <span class="form__status muted" id="regStatus"></span>
+          <button class="btn btn--ghost" data-action="cancel">Abbrechen</button>
+          <button class="btn" data-action="register-next" id="regNext" disabled>Weiter</button>
+        </div>
+      </div>
+      <div class="osk" data-osk></div>
+    </section>
+
+    <!-- Briefing -->
+    <section class="screen screen--briefing" data-screen="briefing">
+      <div class="briefing-layout">
+      <figure class="scene scene--briefing" id="briefScene" aria-label="Szenariobild"></figure>
+      <div class="briefing card">
+        <div class="row">
+          <span class="pill pill--red" id="briefSector"></span>
+          <span class="pill" id="briefPlayer"></span>
+        </div>
+        <h2 class="h1" id="briefTitle"></h2>
+        <p class="briefing__role" id="briefRole"></p>
+        <p class="lead" id="briefText"></p>
+        <div class="rules">
+          <div class="rules__item"><strong>7</strong><span>Entscheidungen</span></div>
+          <div class="rules__item"><strong id="ruleTimer">35 s</strong><span>pro Entscheidung</span></div>
+          <div class="rules__item"><strong>+50</strong><span>Tempo-Bonus</span></div>
+          <div class="rules__item"><strong>1050</strong><span>Punkte maximal</span></div>
+        </div>
+        <div class="row form__actions">
+          <button class="btn btn--ghost" data-action="cancel">Abbrechen</button>
+          <button class="btn btn--xl" data-action="begin">Alarm annehmen</button>
+        </div>
+      </div>
+      </div>
+    </section>
+
+    <!-- Question -->
+    <section class="screen screen--question" data-screen="question">
+      <div class="question">
+        <div class="question__meta">
+          <div class="progress" id="progress"></div>
+          <div class="timer" id="timer">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle class="timer__track" cx="60" cy="60" r="52"/>
+              <circle class="timer__ring" cx="60" cy="60" r="52" id="timerRing"/>
+            </svg>
+            <div class="timer__label">
+              <span class="timer__sec" id="timerSec">25</span>
+              <span class="timer__bonus" id="timerBonus">+50</span>
+            </div>
+          </div>
+        </div>
+        <div class="timebar" aria-hidden="true"><div class="timebar__fill" id="timebar"></div></div>
+        <div class="question__body">
+          <div class="situation">
+            <figure class="scene scene--question" id="qScene" aria-label="Aktuelle Spielsituation"></figure>
+            <div class="situation__copy">
+            <div class="row situation__head">
+              <span class="pill" id="qTime"></span>
+              <span class="pill pill--error hidden" id="qEscalated">Lage eskaliert</span>
+            </div>
+            <p class="situation__text" id="qSituation"></p>
+            <h2 class="situation__question" id="qQuestion"></h2>
+            </div>
+          </div>
+          <div class="options" id="options"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result -->
+    <section class="screen screen--result" data-screen="result">
+      <div class="result">
+        <div class="result__main card">
+          <span class="eyebrow" id="resEyebrow">Ihr Ergebnis</span>
+          <div class="result__score"><span id="resScore">0</span><span class="result__max">/ 1050</span></div>
+          <div class="badge" id="resBadge"><span class="badge__label" id="resBadgeLabel"></span><span class="badge__text" id="resBadgeText"></span></div>
+          <div class="result__stats">
+            <div><strong id="resRank">–</strong><span>Platz heute</span></div>
+            <div><strong id="resCorrect">0</strong><span>von 7 optimal</span></div>
+            <div><strong id="resBonus">0</strong><span>Tempo-Bonus</span></div>
+            <div><strong id="resTime">0:00</strong><span>Dauer</span></div>
+          </div>
+          <div class="path">
+            <span class="eyebrow">Ihr Entscheidungsverlauf</span>
+            <ol class="path__list" id="resPath"></ol>
+          </div>
+        </div>
+        <div class="result__side">
+          <figure class="scene scene--result" id="resScene" aria-label="Bild zum letzten Entscheidungsschritt"></figure>
+          <div class="card result__takeaway">
+            <span class="eyebrow">Das nehmen Sie mit</span>
+            <p id="resTakeaway"></p>
+          </div>
+          <div class="card result__cta">
+            <h3 class="h3">Wie krisenfest ist Ihre Organisation?</h3>
+            <p class="muted">Sprechen Sie mit unseren Expertinnen und Experten am Stand über Incident Response, Krisenmanagement und NIS2.</p>
+          </div>
+          <div class="row form__actions">
+            <span class="pill pill--success hidden" id="resLeadPill">Gewinnspiel: Sie sind dabei</span>
+            <button class="btn btn--xl" data-action="finish">Fertig</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <aside class="panel" id="panel"></aside>
+</div>
+
+<!-- Feedback overlay -->
+<div class="overlay hidden" id="feedback">
+  <div class="feedback card" id="feedbackCard">
+    <figure class="scene scene--feedback" id="fbScene" aria-label="Bild zur Entscheidung"></figure>
+    <div class="feedback__copy">
+    <div class="row feedback__head">
+      <span class="pill" id="fbPill"></span>
+      <span class="feedback__points" id="fbPoints"></span>
+    </div>
+    <p class="feedback__why" id="fbWhy"></p>
+    <div class="feedback__consequence" aria-live="polite">
+      <span class="eyebrow">Die Folge Ihrer Entscheidung</span>
+      <p id="fbConsequence"></p>
+    </div>
+    <div class="feedback__best hidden" id="fbBestWrap"><span class="eyebrow">Beste Option</span><p id="fbBest"></p></div>
+    <div class="row feedback__actions">
+      <span class="muted feedback__hint">Tippen Sie auf „Weiter“, wenn Sie bereit sind.</span>
+      <button class="btn btn--xl" data-action="next" id="fbNext">Weiter</button>
+    </div>
+    </div>
+  </div>
+</div>
+
+<!-- Inaktivitäts-Hinweis -->
+<div class="overlay overlay--warn hidden" id="idleWarn">
+  <div class="idlewarn card">
+    <span class="eyebrow">Sind Sie noch da?</span>
+    <h3 class="h2">Das Spiel kehrt in <span id="idleCount">15</span> Sekunden zum Startbildschirm zurück.</h3>
+    <div class="idlewarn__bar"><div id="idleBar"></div></div>
+    <div class="row idlewarn__actions">
+      <button class="btn btn--ghost" data-action="idle-home">Zurück zum Start (<span id="idleCountBtn">15</span>)</button>
+      <button class="btn btn--xl" data-action="idle-continue">Weiterspielen</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/logo.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/scenarios.js"></script>
+<script src="js/store.js"></script>
+<script src="js/board.js"></script>
+<script src="js/visuals.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
